@@ -1,6 +1,6 @@
 import { pageDictionaries } from "./page-dicts";
 
-export type SiteLanguage = "vi" | "zh" | "en" | "ja" | "ko" | "th";
+export type SiteLanguage = "vi" | "en" | "zh" | "ja" | "ko" | "th";
 
 export const LANGUAGE_STORAGE_KEY = "fwf-site-language";
 export const LANGUAGE_CHANGE_EVENT = "fwf-site-language-change";
@@ -13,8 +13,8 @@ export const languageOptions: Array<{
   htmlLang: string;
 }> = [
   { id: "vi", label: "Tiếng Việt", short: "VI", flagSrc: "/flags/vn.svg", htmlLang: "vi" },
-  { id: "zh", label: "中文", short: "ZH", flagSrc: "/flags/cn.svg", htmlLang: "zh-CN" },
   { id: "en", label: "English", short: "EN", flagSrc: "/flags/gb.svg", htmlLang: "en" },
+  { id: "zh", label: "中文", short: "ZH", flagSrc: "/flags/cn.svg", htmlLang: "zh-CN" },
   { id: "ja", label: "日本語", short: "JA", flagSrc: "/flags/jp.svg", htmlLang: "ja" },
   { id: "ko", label: "한국어", short: "KO", flagSrc: "/flags/kr.svg", htmlLang: "ko" },
   { id: "th", label: "ไทย", short: "TH", flagSrc: "/flags/th.svg", htmlLang: "th" },
