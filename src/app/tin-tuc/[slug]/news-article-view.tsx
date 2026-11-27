@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import type { FoxNewsItem } from "@/components/b2b/home-data";
+import { categoryLabel, getNewsCategory } from "@/data/news-categories";
 import { useLanguage } from "@/i18n/language-context";
 
 type NewsArticleViewProps = {
@@ -126,7 +127,7 @@ export function NewsArticleView({
               {article.date}
             </time>
             <span className="inline-flex min-w-[92px] items-center justify-center rounded-full border border-[#f0c437] bg-[repeating-linear-gradient(45deg,rgba(240,196,55,0.18)_0,rgba(240,196,55,0.18)_11px,rgba(255,220,90,0.42)_11px,rgba(255,220,90,0.42)_22px)] px-5 py-1 text-[15px] font-medium italic text-black">
-              {t("home.news.badge")}
+              {categoryLabel(getNewsCategory(article.categoryId), language)}
             </span>
           </div>
 
@@ -229,7 +230,7 @@ export function NewsArticleView({
                     <div className="mt-4 flex flex-wrap items-center gap-2.5">
                       <time dateTime={item.dateIso} className="text-sm font-medium text-[#9ca3af]">{item.date}</time>
                       <span className="inline-flex items-center justify-center rounded-full border border-[#f0c437] bg-[repeating-linear-gradient(45deg,rgba(240,196,55,0.18)_0,rgba(240,196,55,0.18)_11px,rgba(255,220,90,0.42)_11px,rgba(255,220,90,0.42)_22px)] px-3.5 py-0.5 text-sm font-medium italic text-black">
-                        {t("home.news.badge")}
+                        {categoryLabel(getNewsCategory(item.categoryId), language)}
                       </span>
                     </div>
 
