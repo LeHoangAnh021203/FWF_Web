@@ -13,13 +13,11 @@ import { usePublishedNews } from "@/lib/use-published-news";
 
 function NewsCard({
   item,
-  adLabel,
   categoryLabel,
   onNavigate,
   priority = false,
 }: {
   item: FoxNewsItem;
-  adLabel: string;
   categoryLabel: string;
   onNavigate?: (event: MouseEvent<HTMLAnchorElement>) => void;
   priority?: boolean;
@@ -43,7 +41,6 @@ function NewsCard({
           sizes="(max-width: 768px) 82vw, 33vw"
           className="pointer-events-none object-cover transition duration-500 group-hover:scale-[1.03]"
         />
-        {item.sponsored ? <span className="news-hub-card-ad">{adLabel}</span> : null}
       </div>
       <div className="news-hub-card-body">
         <span className="news-hub-card-cat">{categoryLabel}</span>
@@ -58,13 +55,11 @@ function NewsCard({
 function CategoryTrack({
   items,
   title,
-  adLabel,
   prevLabel,
   nextLabel,
 }: {
   items: FoxNewsItem[];
   title: string;
-  adLabel: string;
   prevLabel: string;
   nextLabel: string;
 }) {
@@ -202,7 +197,6 @@ function CategoryTrack({
           <NewsCard
             key={item.slug}
             item={item}
-            adLabel={adLabel}
             categoryLabel={title}
             priority={index < 2}
             onNavigate={(event) => {
@@ -222,7 +216,6 @@ function CategorySection({
   id,
   title,
   items,
-  adLabel,
   emptyLabel,
   countSuffix,
   prevLabel,
@@ -231,7 +224,6 @@ function CategorySection({
   id: string;
   title: string;
   items: FoxNewsItem[];
-  adLabel: string;
   emptyLabel: string;
   countSuffix: string;
   prevLabel: string;
@@ -250,7 +242,6 @@ function CategorySection({
         <CategoryTrack
           items={items}
           title={title}
-          adLabel={adLabel}
           prevLabel={prevLabel}
           nextLabel={nextLabel}
         />
@@ -320,7 +311,6 @@ export default function NewsHub({
               id={category.id}
               title={category.title}
               items={category.items}
-              adLabel={t("home.news.adLabel")}
               emptyLabel={t("news.empty")}
               countSuffix={t("news.countSuffix")}
               prevLabel="Bài trước"

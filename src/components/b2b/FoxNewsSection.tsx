@@ -14,7 +14,7 @@ export function FoxNewsSection() {
       className="overflow-hidden bg-[radial-gradient(circle_at_top,rgba(255,196,112,0.18),transparent_26%),linear-gradient(180deg,#ffffff_0%,#fffaf3_52%,#ffffff_100%)] py-14 md:py-16"
     >
       <div className="page-wide-shell">
-        <NewsCardTrack items={items} badge={t("b2b.news.badge")} adLabel={t("home.news.adLabel")}>
+        <NewsCardTrack items={items} badge={t("b2b.news.badge")}>
           <p className="page-section-lead mb-3 font-bold uppercase text-orange-400">
             {t("b2b.news.update")}
           </p>
