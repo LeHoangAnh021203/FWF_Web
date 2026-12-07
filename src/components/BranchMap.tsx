@@ -23,9 +23,15 @@ import { Badge } from "./ui/badge";
 import { DialogHeader, DialogTitle } from "./ui/dialog";
 import Sidebar from "./sidebar/Sidebar";
 import { PrivacyConsent } from "./privacy-consent";
+import { VnPhoneInput } from "./vn-phone-input";
 import { useLanguage } from "@/i18n/language-context";
 import { useBranches, type Branch } from "@/lib/use-branches";
 import { branches as initialBranches } from "@/data/branches";
+import {
+  VN_PHONE_REQUIRED_ALERT,
+  isValidVnPhone,
+  normalizeVnPhone,
+} from "@/lib/vn-phone";
 
 interface MapInstance {
   map: L.Map;
@@ -1140,44 +1146,56 @@ export default function BranchMap() {
           className="fixed inset-0 z-[9999] flex items-center justify-center p-4"
           onClick={() => {
             setShowBookingForm(false);
-            // Clear URL hash when closing booking form
             window.location.hash = "";
           }}
         >
-          <div className="fixed inset-0 bg-black/80" />
+          <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-[2px]" />
           <div
-            className="fixed left-[50%] top-[50%] z-[9999] grid w-full max-w-md translate-x-[-50%] translate-y-[-50%] gap-4 border bg-white p-4 md:p-6 shadow-lg duration-200 sm:rounded-lg max-h-[90vh] overflow-y-auto"
+            className="relative z-[9999] w-full max-w-3xl overflow-hidden rounded-3xl border border-white/70 bg-white shadow-[0_24px_60px_-20px_rgba(234,88,12,0.45)]"
             onClick={(e) => e.stopPropagation()}
           >
-            <DialogHeader>
-              <DialogTitle className="flex items-center gap-2 text-base md:text-lg">
-                <Calendar className="h-4 w-4 md:h-5 md:w-5 text-orange-500" />
-                Đặt lịch hẹn
-              </DialogTitle>
-              <div className="text-xs md:text-sm text-gray-600">
-                Chi nhánh:{" "}
-                <span className="font-medium">{selectedBranch.name}</span>
+            <div className="bg-gradient-to-r from-orange-500 to-red-500 px-4 py-3 text-white">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white shadow-sm">
+                    <img
+                      src="/logo.png"
+                      alt=""
+                      className="h-7 w-7 object-contain"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <DialogTitle className="text-base text-white">
+                      Đặt lịch hẹn
+                    </DialogTitle>
+                    <p className="mt-0.5 flex items-start gap-1 text-xs leading-4 text-orange-50">
+                      <MapPin className="mt-0.5 h-3 w-3 shrink-0" />
+                      <span>{selectedBranch.name}</span>
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowBookingForm(false);
+                    window.location.hash = "";
+                  }}
+                  className="rounded-full bg-white/15 p-1.5 text-white transition hover:bg-white/25"
+                  aria-label="Đóng"
+                >
+                  <X className="h-4 w-4" />
+                </button>
               </div>
-            </DialogHeader>
-            <BookingForm
-              branch={selectedBranch}
-              onClose={() => {
-                setShowBookingForm(false);
-                // Clear URL hash when closing booking form
-                window.location.hash = "";
-              }}
-            />
-            <button
-              onClick={() => {
-                setShowBookingForm(false);
-                // Clear URL hash when closing booking form
-                window.location.hash = "";
-              }}
-              className="absolute right-4 top-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-offset-2"
-            >
-              <X className="h-4 w-4" />
-              <span className="sr-only">Close</span>
-            </button>
+            </div>
+            <div className="max-h-[min(78vh,720px)] overflow-y-auto bg-gradient-to-b from-orange-50/80 to-white px-4 py-3">
+              <BookingForm
+                branch={selectedBranch}
+                onClose={() => {
+                  setShowBookingForm(false);
+                  window.location.hash = "";
+                }}
+              />
+            </div>
           </div>
         </div>
       )}
@@ -1196,7 +1214,6 @@ function BookingForm({
   const [selectedDate, setSelectedDate] = useState("");
   const [selectedTime, setSelectedTime] = useState("");
   const [selectedCustomer, setSelectedCustomer] = useState("");
-  const [selectedService, setSelectedService] = useState("");
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
   const [customerEmail, setCustomerEmail] = useState("");
@@ -1204,48 +1221,23 @@ function BookingForm({
   const [privacyConsent, setPrivacyConsent] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Tạo time slots dựa trên giờ hoạt động của từng chi nhánh
   const generateTimeSlots = (hours: string) => {
     try {
-      // Parse giờ hoạt động từ format "10:00 - 22:00"
       const match = hours.match(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/);
-      if (!match)
+      if (!match) {
         return [
-          "09:30",
-          "10:00",
-          "10:30",
-          "11:00",
-          "11:30",
-          "12:00",
-          "12:30",
-          "13:00",
-          "13:30",
-          "14:00",
-          "14:30",
-          "15:00",
-          "15:30",
-          "16:00",
-          "16:30",
-          "17:00",
-          "17:30",
-          "18:00",
-          "18:30",
-          "19:00",
-          "19:30",
-          "20:00",
-          "20:30",
-          "21:00",
-          "21:30",
+          "09:30", "10:00", "10:30", "11:00", "11:30", "12:00", "12:30",
+          "13:00", "13:30", "14:00", "14:30", "15:00", "15:30", "16:00",
+          "16:30", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30",
+          "20:00", "20:30", "21:00", "21:30",
         ];
+      }
 
       const startHour = parseInt(match[1]);
       const startMin = parseInt(match[2]);
       const endHour = parseInt(match[3]);
       const endMin = parseInt(match[4]);
-
       const slots: string[] = [];
-
-      // Tạo slots từ giờ bắt đầu đến giờ kết thúc (mỗi 30 phút)
       let currentHour = startHour;
       let currentMin = startMin;
 
@@ -1253,12 +1245,11 @@ function BookingForm({
         currentHour < endHour ||
         (currentHour === endHour && currentMin <= endMin)
       ) {
-        const timeStr = `${currentHour.toString().padStart(2, "0")}:${currentMin
-          .toString()
-          .padStart(2, "0")}`;
-        slots.push(timeStr);
-
-        // Tăng 30 phút
+        slots.push(
+          `${currentHour.toString().padStart(2, "0")}:${currentMin
+            .toString()
+            .padStart(2, "0")}`,
+        );
         currentMin += 30;
         if (currentMin >= 60) {
           currentMin = 0;
@@ -1269,60 +1260,18 @@ function BookingForm({
       return slots.length > 0
         ? slots
         : [
-          "09:30",
-          "10:00",
-          "10:30",
-          "11:00",
-          "11:30",
-          "12:00",
-          "12:30",
-          "13:00",
-          "13:30",
-          "14:00",
-          "14:30",
-          "15:00",
-          "15:30",
-          "16:00",
-          "16:30",
-          "17:00",
-          "17:30",
-          "18:00",
-          "18:30",
-          "19:00",
-          "19:30",
-          "20:00",
-          "20:30",
-          "21:00",
-          "21:30",
-        ];
+            "09:30", "10:00", "10:30", "11:00", "11:30", "12:00", "12:30",
+            "13:00", "13:30", "14:00", "14:30", "15:00", "15:30", "16:00",
+            "16:30", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30",
+            "20:00", "20:30", "21:00", "21:30",
+          ];
     } catch (error) {
       console.error("Error parsing branch hours:", error);
       return [
-        "09:30",
-        "10:00",
-        "10:30",
-        "11:00",
-        "11:30",
-        "12:00",
-        "12:30",
-        "13:00",
-        "13:30",
-        "14:00",
-        "14:30",
-        "15:00",
-        "15:30",
-        "16:00",
-        "16:30",
-        "17:00",
-        "17:30",
-        "18:00",
-        "18:30",
-        "19:00",
-        "19:30",
-        "20:00",
-        "20:30",
-        "21:00",
-        "21:30",
+        "09:30", "10:00", "10:30", "11:00", "11:30", "12:00", "12:30",
+        "13:00", "13:30", "14:00", "14:30", "15:00", "15:30", "16:00",
+        "16:30", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30",
+        "20:00", "20:30", "21:00", "21:30",
       ];
     }
   };
@@ -1344,14 +1293,21 @@ function BookingForm({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (!isValidVnPhone(customerPhone)) {
+      alert(VN_PHONE_REQUIRED_ALERT);
+      return;
+    }
+
     if (!privacyConsent) {
       alert(t("consent.required"));
       return;
     }
+
+    const normalizedPhone = normalizeVnPhone(customerPhone);
     setIsSubmitting(true);
 
     try {
-      // Gửi email xác nhận đặt lịch
       const emailResponse = await fetch("/api/booking/confirm", {
         method: "POST",
         headers: {
@@ -1360,8 +1316,8 @@ function BookingForm({
         body: JSON.stringify({
           customerName,
           customerEmail: customerEmail || undefined,
-          customerPhone,
-          service: selectedService || "Dịch vụ chăm sóc da",
+          customerPhone: normalizedPhone,
+          service: "Dịch vụ chăm sóc da",
           branchName: branch.name,
           branchAddress: branch.address || "Chưa cung cấp",
           bookingDate: selectedDate,
@@ -1375,182 +1331,162 @@ function BookingForm({
       const emailResult = await emailResponse.json();
 
       if (emailResult.success) {
-        // const customerSuccess = emailResult.emailDetails?.customer?.success;
-        // const businessSuccess = emailResult.emailDetails?.business?.success;
-
-        // Email status logic removed as it's not used
-
         alert(
-          "✅ Đặt lịch đã được ghi nhận, quý khách vui lòng chờ xác nhận qua cuộc gọi của Face Wash Fox.\n\nLiên hệ ngay với chúng tôi để được giải đáp hoặc đặt lịch qua Hotline 08898 66666"
+          "✅ Đặt lịch đã được ghi nhận, quý khách vui lòng chờ xác nhận qua cuộc gọi của Face Wash Fox.\n\nLiên hệ ngay với chúng tôi để được giải đáp hoặc đặt lịch qua Hotline 08898 66666",
         );
       } else {
         alert(
-          `❌ Đặt lịch thất bại!\n\n⚠️ Không thể gửi email xác nhận: ${emailResult.error}\n\nLiên hệ ngay với chúng tôi để được giải đáp hoặc đặt lịch qua Hotline 08898 66666`
+          `❌ Đặt lịch thất bại!\n\n⚠️ Không thể gửi email xác nhận: ${emailResult.error}\n\nLiên hệ ngay với chúng tôi để được giải đáp hoặc đặt lịch qua Hotline 08898 66666`,
         );
       }
     } catch (error) {
       console.error("❌ Booking error:", error);
       alert(
-        `❌ Đặt lịch thất bại!\n\n⚠️ Lỗi gửi email: ${error instanceof Error ? error.message : "Unknown error"
-        }\n\nLiên hệ ngay với chúng tôi để được giải đáp hoặc đặt lịch qua Hotline 08898 66666`
+        `❌ Đặt lịch thất bại!\n\n⚠️ Lỗi gửi email: ${
+          error instanceof Error ? error.message : "Unknown error"
+        }\n\nLiên hệ ngay với chúng tôi để được giải đáp hoặc đặt lịch qua Hotline 08898 66666`,
       );
     }
 
     setIsSubmitting(false);
-
-    // Reset form
     setSelectedDate("");
     setSelectedTime("");
     setSelectedCustomer("");
-    setSelectedService("");
     setCustomerName("");
     setCustomerPhone("");
     setCustomerEmail("");
     setCustomerNote("");
     setPrivacyConsent(false);
-
-    // Close dialog
     onClose();
   };
 
+  const fieldClass =
+    "h-10 rounded-xl border-orange-100 bg-white px-3 text-sm text-slate-800 shadow-sm shadow-orange-100/70 placeholder:text-slate-400 focus-visible:border-orange-300 focus-visible:ring-orange-400 focus-visible:ring-offset-0";
+  const selectClass =
+    "h-10 w-full rounded-xl border border-orange-100 bg-white px-3 text-sm text-slate-800 shadow-sm shadow-orange-100/70 outline-none transition focus:border-orange-300 focus:ring-2 focus:ring-orange-400/80";
+  const labelClass = "mb-1 block text-xs font-medium text-slate-600";
+
   return (
-    <form onSubmit={handleSubmit} className="space-y-3 md:space-y-4">
-      <div>
-        <label className="text-xs md:text-sm font-medium mb-1 md:mb-2 block">
-          Họ và tên
-        </label>
-        <Input
-          value={customerName}
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-            setCustomerName(e.target.value)
-          }
-          placeholder="Nhập họ và tên"
-          required
-          className="h-8 md:h-10 text-sm md:text-base"
-        />
+    <form onSubmit={handleSubmit} className="space-y-2.5">
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        <div>
+          <label className={labelClass}>Họ và tên</label>
+          <Input
+            value={customerName}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+              setCustomerName(e.target.value)
+            }
+            placeholder="Nhập họ và tên"
+            required
+            className={fieldClass}
+          />
+        </div>
+        <div>
+          <label className={labelClass}>
+            Email{" "}
+            <span className="font-normal text-slate-400">(tùy chọn)</span>
+          </label>
+          <Input
+            type="email"
+            value={customerEmail}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+              setCustomerEmail(e.target.value)
+            }
+            placeholder="Email nhận xác nhận"
+            className={fieldClass}
+          />
+        </div>
       </div>
 
-      <div>
-        <label className="text-xs md:text-sm font-medium mb-1 md:mb-2 block">
-          Số điện thoại
-        </label>
-        <Input
-          value={customerPhone}
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-            setCustomerPhone(e.target.value)
-          }
-          placeholder="Nhập số điện thoại"
-          required
-          className="h-8 md:h-10 text-sm md:text-base"
-        />
-      </div>
+      <VnPhoneInput
+        value={customerPhone}
+        onChange={setCustomerPhone}
+        required
+      />
 
-      <div>
-        <label className="text-xs md:text-sm font-medium mb-1 md:mb-2 block">
-          Email (tùy chọn)
-        </label>
-        <Input
-          type="email"
-          value={customerEmail}
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-            setCustomerEmail(e.target.value)
-          }
-          placeholder="Nhập email để nhận xác nhận"
-          className="h-8 md:h-10 text-sm md:text-base"
-        />
-        <p className="text-xs text-gray-500 mt-1">
-          📧 Email xác nhận sẽ được gửi đến địa chỉ này
+      <div className="space-y-2 rounded-2xl border border-orange-100 bg-white p-2.5 shadow-sm shadow-orange-100/60">
+        <p className="text-[11px] leading-4 text-slate-500">
+          Giờ hoạt động:{" "}
+          {selectedDate ? bookingHours : getBranchHoursLabel(branch)}
         </p>
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+          <div>
+            <label className={labelClass}>Ngày hẹn</label>
+            <Input
+              type="date"
+              value={selectedDate}
+              onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                setSelectedDate(e.target.value)
+              }
+              min={new Date().toISOString().split("T")[0]}
+              required
+              className={fieldClass}
+            />
+          </div>
+          <div>
+            <label className={labelClass}>Giờ hẹn</label>
+            <select
+              value={selectedTime}
+              onChange={(e) => setSelectedTime(e.target.value)}
+              className={selectClass}
+              required
+            >
+              <option value="">Chọn giờ</option>
+              {timeSlots.map((time) => (
+                <option key={time} value={time}>
+                  {time}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="col-span-2 sm:col-span-1">
+            <label className={labelClass}>Số khách</label>
+            <select
+              value={selectedCustomer}
+              onChange={(e) => setSelectedCustomer(e.target.value)}
+              className={selectClass}
+              required
+            >
+              <option value="">Chọn số lượng</option>
+              {numberCustomer.map((customer) => (
+                <option key={customer} value={customer}>
+                  {customer}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
       </div>
 
       <div>
-        <label className="text-xs md:text-sm font-medium mb-1 md:mb-2 block">
-          Ghi chú (tùy chọn)
+        <label className={labelClass}>
+          Ghi chú{" "}
+          <span className="font-normal text-slate-400">(tùy chọn)</span>
         </label>
-        <textarea
+        <input
           value={customerNote}
-          onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
+          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
             setCustomerNote(e.target.value)
           }
-          placeholder="Nhập ghi chú cho lịch hẹn"
-          rows={3}
-          className="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm md:text-base resize-y"
+          placeholder="Ghi chú cho lịch hẹn"
+          className={selectClass}
         />
-      </div>
-
-      <div>
-        <label className="text-xs md:text-sm font-medium mb-1 md:mb-2 block">
-          Ngày hẹn
-        </label>
-        <Input
-          type="date"
-          value={selectedDate}
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-            setSelectedDate(e.target.value)
-          }
-          min={new Date().toISOString().split("T")[0]}
-          required
-          className="h-8 md:h-10 text-sm md:text-base"
-        />
-      </div>
-
-      <div>
-        <label className="text-xs md:text-sm font-medium mb-1 md:mb-2 block">
-          Giờ hẹn
-          <span className="text-gray-500 font-normal ml-2">
-            (Giờ hoạt động:{" "}
-            {selectedDate ? bookingHours : getBranchHoursLabel(branch)})
-          </span>
-        </label>
-        <select
-          value={selectedTime}
-          onChange={(e) => setSelectedTime(e.target.value)}
-          className="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 h-8 md:h-10 text-sm md:text-base"
-        >
-          <option value="">Chọn giờ</option>
-          {timeSlots.map((time) => (
-            <option key={time} value={time}>
-              {time}
-            </option>
-          ))}
-        </select>
-        <p className="text-xs text-gray-500 mt-1">
-          🕒 Chỉ hiển thị giờ trong khung hoạt động của chi nhánh
-        </p>
-      </div>
-
-      <div>
-        <label className="text-xs md:text-sm font-medium mb-1 md:mb-2 block">
-          Số khách
-        </label>
-        <select
-          value={selectedCustomer}
-          onChange={(e) => setSelectedCustomer(e.target.value)}
-          className="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 h-8 md:h-10 text-sm md:text-base"
-        >
-          <option value="">Chọn số lượng</option>
-          {numberCustomer.map((customer) => (
-            <option key={customer} value={customer}>
-              {customer}
-            </option>
-          ))}
-        </select>
       </div>
 
       <PrivacyConsent
         id={`map-booking-privacy-${branch.id}`}
         checked={privacyConsent}
         onChange={setPrivacyConsent}
-        className="text-xs text-gray-700 md:text-sm"
+        className="text-xs text-slate-700 md:text-sm"
       />
 
-      <Button
+      <button
         type="submit"
-        className="w-full bg-orange-500 h-8 md:h-10 text-sm md:text-base"
         disabled={isSubmitting}
+        className="h-10 w-full rounded-xl bg-gradient-to-r from-orange-500 to-red-500 text-sm font-semibold text-white shadow-md shadow-orange-200/80 transition hover:from-orange-600 hover:to-red-600 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isSubmitting ? "Đang xử lý..." : "Xác nhận đặt lịch"}
-      </Button>
+      </button>
     </form>
   );
 }

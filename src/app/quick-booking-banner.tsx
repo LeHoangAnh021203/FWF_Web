@@ -5,10 +5,10 @@ import { FormEvent, useState } from "react";
 
 import { useLanguage } from "@/i18n/language-context";
 import { PrivacyConsent } from "@/components/privacy-consent";
+import { VnPhoneInput } from "@/components/vn-phone-input";
+import { isValidVnPhone, normalizeVnPhone } from "@/lib/vn-phone";
 
 type SubmitState = "idle" | "loading" | "success" | "error";
-
-const VN_PHONE = /^(0[35789])[0-9]{8}$/;
 
 export default function QuickBookingBanner() {
   const { t } = useLanguage();
@@ -30,7 +30,7 @@ export default function QuickBookingBanner() {
     setErrorMessage("");
 
     const name = fullName.trim();
-    const phoneNumber = phone.replace(/\s+/g, "");
+    const phoneNumber = normalizeVnPhone(phone);
 
     if (name.length < 2) {
       setSubmitState("error");
@@ -38,7 +38,7 @@ export default function QuickBookingBanner() {
       return;
     }
 
-    if (!VN_PHONE.test(phoneNumber)) {
+    if (!isValidVnPhone(phoneNumber)) {
       setSubmitState("error");
       setErrorMessage(t("booking.phoneError"));
       return;
@@ -124,25 +124,21 @@ export default function QuickBookingBanner() {
             />
           </label>
 
-          <label
-            className="quick-booking-field quick-booking-field--phone"
-            htmlFor="quick-booking-phone"
-          >
+          <div className="quick-booking-field quick-booking-field--phone">
             <span className="sr-only">{t("booking.phoneLabel")}</span>
-            <input
+            <VnPhoneInput
               id="quick-booking-phone"
-              name="phone"
-              type="tel"
-              inputMode="tel"
-              placeholder={t("booking.phonePlaceholder")}
               value={phone}
-              onChange={(event) => {
-                setPhone(event.target.value);
+              onChange={(next) => {
+                setPhone(next);
                 resetStatus();
               }}
-              autoComplete="tel"
+              required
+              hideLabel
+              hideHint
+              size="default"
             />
-          </label>
+          </div>
 
           <button
             type="submit"

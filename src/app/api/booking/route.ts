@@ -5,6 +5,7 @@ import {
   appendWebBookingRow,
   isGoogleSheetsApiConfigured,
 } from "@/lib/google-sheets"
+import { isValidVnPhone, normalizeVnPhone } from "@/lib/vn-phone"
 
 export const runtime = "nodejs"
 
@@ -105,13 +106,23 @@ export async function POST(request: Request) {
   }
 
   const fullName = payload.fullName?.trim() ?? ""
-  const phone = payload.phone?.trim() ?? ""
+  const phone = normalizeVnPhone(payload.phone?.trim() ?? "")
   const email = payload.email?.trim() ?? ""
   const note = payload.note?.trim() ?? ""
   const isQuote = payload.requestType === "quote"
 
   if (!fullName || !phone) {
     return NextResponse.json({ error: "Missing required fields." }, { status: 400 })
+  }
+
+  if (!isValidVnPhone(phone)) {
+    return NextResponse.json(
+      {
+        error:
+          "Số điện thoại không đúng định dạng Việt Nam (10 số, bắt đầu bằng 03/05/07/08/09).",
+      },
+      { status: 400 },
+    )
   }
 
   if (isQuote && (!email || !note)) {

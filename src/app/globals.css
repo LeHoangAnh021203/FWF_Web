@@ -1536,6 +1536,18 @@ body:has(.foreign-menu-page) nav.mono-vertical-menu {
   grid-area: unset;
 }
 
+.quick-booking-field--phone {
+  width: min(100%, 280px);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.quick-booking-field--phone > * {
+  width: 100%;
+}
+
 .quick-booking-field input {
   width: 100%;
   min-width: 0;
@@ -5710,8 +5722,8 @@ body:has(.foreign-menu-page) nav.mono-vertical-menu {
   gap: 14px;
 }
 
-.faq-contact-form input:not([type="checkbox"]),
-.faq-contact-form textarea {
+.faq-contact-form > input:not([type="checkbox"]),
+.faq-contact-form > textarea {
   width: 100%;
   border: 0;
   border-radius: 12px;
@@ -5723,17 +5735,17 @@ body:has(.foreign-menu-page) nav.mono-vertical-menu {
   transition: background 160ms ease;
 }
 
-.faq-contact-form input:not([type="checkbox"])::placeholder,
-.faq-contact-form textarea::placeholder {
+.faq-contact-form > input:not([type="checkbox"])::placeholder,
+.faq-contact-form > textarea::placeholder {
   color: rgba(255, 255, 255, 0.62);
 }
 
-.faq-contact-form input:not([type="checkbox"]):focus,
-.faq-contact-form textarea:focus {
+.faq-contact-form > input:not([type="checkbox"]):focus,
+.faq-contact-form > textarea:focus {
   background: rgba(255, 255, 255, 0.26);
 }
 
-.faq-contact-form textarea {
+.faq-contact-form > textarea {
   min-height: 120px;
   resize: vertical;
 }
@@ -5761,7 +5773,7 @@ body:has(.foreign-menu-page) nav.mono-vertical-menu {
   text-underline-offset: 2px;
 }
 
-.faq-contact-form button {
+.faq-contact-form > button[type="submit"] {
   width: fit-content;
   margin-top: 6px;
   border: 0;
@@ -5777,13 +5789,69 @@ body:has(.foreign-menu-page) nav.mono-vertical-menu {
     opacity 160ms ease;
 }
 
-.faq-contact-form button:hover:not(:disabled) {
+.faq-contact-form > button[type="submit"]:hover:not(:disabled) {
   transform: translateY(-1px);
 }
 
-.faq-contact-form button:disabled {
+.faq-contact-form > button[type="submit"]:disabled {
   opacity: 0.7;
   cursor: wait;
+}
+
+.faq-contact-form .vn-phone-input--faq {
+  color: #ffffff;
+}
+
+.faq-contact-form .vn-phone-input--faq .vn-phone-shell {
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: none;
+}
+
+.faq-contact-form .vn-phone-input--faq .vn-phone-shell:focus-within {
+  background: rgba(255, 255, 255, 0.26);
+  box-shadow: none;
+}
+
+.faq-contact-form .vn-phone-input--faq .vn-phone-shell.is-error {
+  outline: 1px solid #fecaca;
+}
+
+.faq-contact-form .vn-phone-input--faq .vn-phone-country {
+  border-right-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.faq-contact-form .vn-phone-input--faq .vn-phone-country-trigger {
+  color: #ffffff;
+}
+
+.faq-contact-form .vn-phone-input--faq .vn-phone-country-trigger span:last-child {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.faq-contact-form .vn-phone-input--faq .vn-phone-icon {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.faq-contact-form .vn-phone-input--faq input {
+  color: #ffffff;
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+.faq-contact-form .vn-phone-input--faq input::placeholder {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.faq-contact-form .vn-phone-input--faq .vn-phone-hint {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.faq-contact-form .vn-phone-input--faq .vn-phone-error {
+  color: #ffe4e6;
 }
 
 .faq-form-status {
@@ -7026,6 +7094,13 @@ body:has(.mono-mobile-menu) .mono-vertical-menu {
     padding: 0 12px;
   }
 
+  .quick-booking-field--phone {
+    max-width: 280px;
+    height: auto;
+    min-height: 40px;
+    padding: 0;
+  }
+
   .quick-booking-field input {
     font-size: 12px;
   }
@@ -7185,7 +7260,7 @@ body:has(.mono-mobile-menu) .mono-vertical-menu {
     font-size: clamp(34px, 12vw, 48px);
   }
 
-  .faq-contact-form button {
+  .faq-contact-form > button[type="submit"] {
     width: 100%;
   }
 
@@ -7408,6 +7483,13 @@ body:has(.mono-mobile-menu) .mono-vertical-menu {
     height: 32px;
     margin-inline: auto;
     padding: 0 12px;
+  }
+
+  .quick-booking-field--phone {
+    max-width: 260px;
+    height: auto;
+    min-height: 38px;
+    padding: 0;
   }
 
   .quick-booking-field input,

@@ -92,7 +92,9 @@ export async function POST(request: Request) {
     }
 
     // Data validation
-    const { customerName, customerPhone, customerEmail, customerNote } = body;
+    const { customerName, customerEmail, customerNote } = body;
+    const { isValidVnPhone, normalizeVnPhone } = await import("@/lib/vn-phone");
+    const customerPhone = normalizeVnPhone(String(body.customerPhone ?? ""));
     
     // Validate customer name (minimum 2 characters, no numbers)
     if (customerName && (customerName.length < 2 || /\d/.test(customerName))) {
@@ -106,8 +108,7 @@ export async function POST(request: Request) {
     }
 
     // Validate phone number (Vietnamese format)
-    const phoneRegex = /^(0[3|5|7|8|9])[0-9]{8}$/;
-    if (customerPhone && !phoneRegex.test(customerPhone)) {
+    if (!isValidVnPhone(customerPhone)) {
       return NextResponse.json(
         { 
           success: false, 

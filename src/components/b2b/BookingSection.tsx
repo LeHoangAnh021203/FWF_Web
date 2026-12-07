@@ -6,6 +6,8 @@ import { Button } from "@/components/b2b/ui/button"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/b2b/ui/dialog"
 import { useLanguage } from "@/i18n/language-context"
 import { PrivacyConsent } from "@/components/privacy-consent"
+import { VnPhoneInput } from "@/components/vn-phone-input"
+import { isValidVnPhone, normalizeVnPhone } from "@/lib/vn-phone"
 import { useBranches } from "@/lib/use-branches"
 
 export function BookingSection() {
@@ -32,7 +34,7 @@ export function BookingSection() {
     setSubmitError("")
     setSubmitSuccess("")
 
-    if (!fullName.trim() || !phone.trim()) {
+    if (!fullName.trim() || !isValidVnPhone(phone)) {
       setSubmitError(t("b2b.booking.required"))
       return
     }
@@ -57,7 +59,7 @@ export function BookingSection() {
         },
         body: JSON.stringify({
           fullName: fullName.trim(),
-          phone: phone.trim(),
+          phone: normalizeVnPhone(phone),
           email: email.trim(),
           note: note.trim(),
           branchId: selectedBranch.id,
@@ -101,7 +103,7 @@ export function BookingSection() {
             {t("b2b.booking.subtitle")}
           </p>
           <form className="mt-8 space-y-6 md:mt-10" onSubmit={handleSubmitBooking}>
-            <div className="grid gap-5 md:grid-cols-2">
+            <div className="grid items-start gap-5 md:grid-cols-2">
               <div>
                 <input
                   id="booking-name"
@@ -113,17 +115,15 @@ export function BookingSection() {
                   className="h-14 w-full rounded-[14px] border border-orange-200 bg-orange-50 px-5 text-base text-[#111827] outline-none placeholder:text-[#8b96a5] focus:border-orange-400 md:text-[1.15rem]"
                 />
               </div>
-              <div>
-                <input
-                  id="booking-phone"
-                  type="tel"
-                  value={phone}
-                  onChange={(event) => setPhone(event.target.value)}
-                  placeholder={t("b2b.booking.phonePh")}
-                  required
-                  className="h-14 w-full rounded-[14px] border border-orange-200 bg-orange-50 px-5 text-base text-[#111827] outline-none placeholder:text-[#8b96a5] focus:border-orange-400 md:text-[1.15rem]"
-                />
-              </div>
+              <VnPhoneInput
+                id="booking-phone"
+                value={phone}
+                onChange={setPhone}
+                required
+                variant="b2b"
+                label={t("b2b.booking.phonePh")}
+                placeholder={t("b2b.booking.phonePh")}
+              />
             </div>
 
             <div>

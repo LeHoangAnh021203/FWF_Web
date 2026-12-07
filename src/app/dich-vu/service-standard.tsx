@@ -11,6 +11,8 @@ import { useBranches } from "@/lib/use-branches";
 import { useLanguage } from "@/i18n/language-context";
 import { PrivacyConsent } from "@/components/privacy-consent";
 import { BranchPicker } from "@/components/branch-picker";
+import { VnPhoneInput } from "@/components/vn-phone-input";
+import { isValidVnPhone, normalizeVnPhone } from "@/lib/vn-phone";
 import { serviceImages } from "./service-images";
 
 const centerImage = serviceImages.standardsCenter;
@@ -234,7 +236,7 @@ export default function ServiceStandard() {
       return;
     }
 
-    if (!phone.trim()) {
+    if (!isValidVnPhone(phone)) {
       setSubmitError(t("svc.book.errPhone"));
       return;
     }
@@ -259,7 +261,7 @@ export default function ServiceStandard() {
         body: JSON.stringify({
           requestType: "booking",
           fullName: fullName.trim(),
-          phone: phone.trim(),
+          phone: normalizeVnPhone(phone),
           email: email.trim(),
           note: note.trim(),
           branchId: selectedBranch.id,
@@ -395,23 +397,15 @@ export default function ServiceStandard() {
                 />
               </div>
 
-              <div>
-                <label
-                  htmlFor="booking-phone"
-                  className="mb-2 block text-sm font-semibold text-[#374151] sm:text-[1.05rem]"
-                >
-                  {t("svc.phone")}
-                </label>
-                <input
-                  id="booking-phone"
-                  type="tel"
-                  value={phone}
-                  onChange={(event) => setPhone(event.target.value)}
-                  placeholder={t("svc.phonePh")}
-                  required
-                  className="h-12 w-full rounded-[14px] border border-[#c7cdd5] bg-[#f1dce9] px-4 text-base text-[#111827] outline-none placeholder:text-[#8b96a5] focus:border-[#a855f7]/50 sm:h-14 sm:px-5 sm:text-[1.05rem] md:text-[1.15rem]"
-                />
-              </div>
+              <VnPhoneInput
+                id="booking-phone"
+                value={phone}
+                onChange={setPhone}
+                required
+                size="large"
+                label={t("svc.phone")}
+                labelClassName="mb-2 block text-sm font-semibold text-[#374151] sm:text-[1.05rem]"
+              />
             </div>
 
             <div>

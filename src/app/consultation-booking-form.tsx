@@ -11,8 +11,10 @@ import {
 
 import { PrivacyConsent } from "@/components/privacy-consent";
 import { BranchPicker } from "@/components/branch-picker";
+import { VnPhoneInput } from "@/components/vn-phone-input";
 import { useBranches } from "@/lib/use-branches";
 import { useLanguage } from "@/i18n/language-context";
+import { isValidVnPhone, normalizeVnPhone } from "@/lib/vn-phone";
 
 import { CONSULT_BOOKING_SOURCE_FAB } from "./open-consultation-booking";
 
@@ -200,7 +202,7 @@ export default function ConsultationBookingForm({
       return;
     }
 
-    if (!phone.trim()) {
+    if (!isValidVnPhone(phone)) {
       setSubmitError(t("svc.book.errPhone"));
       return;
     }
@@ -225,7 +227,7 @@ export default function ConsultationBookingForm({
         body: JSON.stringify({
           requestType: "booking",
           fullName: fullName.trim(),
-          phone: phone.trim(),
+          phone: normalizeVnPhone(phone),
           email: email.trim(),
           note: [source, note.trim()].filter(Boolean).join(" — "),
           branchId: selectedBranch.id,
@@ -281,21 +283,14 @@ export default function ConsultationBookingForm({
           />
         </div>
 
-        <div>
-          <label htmlFor={phoneId} className="consultation-booking-label">
-            {t("svc.phone")}
-          </label>
-          <input
-            id={phoneId}
-            type="tel"
-            autoComplete="tel"
-            value={phone}
-            onChange={(event) => setPhone(event.target.value)}
-            placeholder={t("svc.phonePh")}
-            required
-            className="consultation-booking-field"
-          />
-        </div>
+        <VnPhoneInput
+          id={phoneId}
+          value={phone}
+          onChange={setPhone}
+          required
+          label={t("svc.phone")}
+          labelClassName="consultation-booking-label"
+        />
       </div>
 
       <div>

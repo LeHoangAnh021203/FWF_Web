@@ -5,7 +5,9 @@ import { ChevronDown } from "lucide-react";
 
 import { faqCategories } from "@/data/faq";
 import { PrivacyConsent } from "@/components/privacy-consent";
+import { VnPhoneInput } from "@/components/vn-phone-input";
 import { useLanguage } from "@/i18n/language-context";
+import { isValidVnPhone, normalizeVnPhone } from "@/lib/vn-phone";
 
 type SubmitState = "idle" | "loading" | "success" | "error";
 
@@ -31,6 +33,12 @@ export default function FaqContactSection() {
       return;
     }
 
+    if (!isValidVnPhone(phone)) {
+      setSubmitState("error");
+      setErrorMessage(t("booking.phoneError"));
+      return;
+    }
+
     setSubmitState("loading");
 
     try {
@@ -40,7 +48,7 @@ export default function FaqContactSection() {
         body: JSON.stringify({
           requestType: "quote",
           fullName: fullName.trim(),
-          phone: phone.trim(),
+          phone: normalizeVnPhone(phone),
           email: email.trim(),
           note: message.trim(),
         }),
@@ -163,18 +171,13 @@ export default function FaqContactSection() {
               autoComplete="email"
             />
 
-            <label className="sr-only" htmlFor="faq-phone">
-              {t("faq.phone")}
-            </label>
-            <input
+            <VnPhoneInput
               id="faq-phone"
-              name="phone"
-              type="tel"
-              required
-              placeholder={t("faq.phone")}
               value={phone}
-              onChange={(event) => setPhone(event.target.value)}
-              autoComplete="tel"
+              onChange={setPhone}
+              required
+              variant="faq"
+              label={t("faq.phone")}
             />
 
             <label className="sr-only" htmlFor="faq-message">
