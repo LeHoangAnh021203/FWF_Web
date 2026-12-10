@@ -335,7 +335,12 @@
   {
     "kind": "h4",
     "marker": "3.",
-    "text": "Gia hạn Thẻ Thành viên Foxie:"
+    "text": "Gia hạn Thẻ Thành viên Foxie"
+  },
+  {
+    "kind": "paragraph",
+    "marker": "",
+    "text": "Áp dụng từ ngày 20/11/2026 tại tất cả cửa hàng thuộc Hệ thống Face Wash Fox"
   },
   {
     "kind": "paragraph",
@@ -345,12 +350,12 @@
   {
     "kind": "paragraph",
     "marker": "",
-    "text": "Nguyên tắc chung:"
+    "text": "Nguyên tắc chung"
   },
   {
     "kind": "paragraph",
     "marker": "•",
-    "text": "Thời hạn thẻ: Thẻ Thành viên Foxie có thời hạn sử dụng 01 (một) năm kể từ ngày thanh toán. Người dùng phải kiểm tra số dư Foxie Point định kỳ qua ứng dụng; các khiếu nại/tranh chấp về Foxie Point phải được gửi trong 30 ngày kể từ khi phát sinh giao dịch."
+    "text": "Thời hạn thẻ: Thẻ Thành viên Foxie có thời hạn sử dụng 01 (một) năm kể từ ngày thanh toán. Face Wash Fox nhắc hạn cho chủ thẻ qua tin nhắn/Zalo trước ngày hết hạn 30 ngày, 07 ngày và vào ngày hết hạn, kèm thông tin số dư và các hình thức gia hạn."
   },
   {
     "kind": "paragraph",
@@ -360,7 +365,7 @@
   {
     "kind": "paragraph",
     "marker": "•",
-    "text": "Số lần gia hạn: Mỗi khoản số dư được gia hạn 01 (một) lần. Trong thời gian đang gia hạn theo Hình thức 2 hoặc Hình thức 3, khách hàng được chuyển sang Hình thức 1 một lần."
+    "text": "Số lần gia hạn: Mỗi khoản số dư được gia hạn 01 (một) lần. Trong thời gian đang gia hạn theo Hình thức 2, khách hàng được chuyển sang Hình thức 1 một lần."
   },
   {
     "kind": "paragraph",
@@ -375,7 +380,7 @@
   {
     "kind": "paragraph",
     "marker": "",
-    "text": "Lựa chọn gia hạn theo số dư:"
+    "text": "Lựa chọn gia hạn theo số dư"
   },
   {
     "kind": "table",
@@ -393,7 +398,7 @@
           "Dưới 5.000.000 Foxie Point"
         ],
         [
-          "Hình thức 1 (Gia hạn cùng thẻ mới) hoặc Hình thức 2 (Mua gói dịch vụ gia hạn thẻ)"
+          "Hình thức 1 (Gia hạn cùng thẻ mới)"
         ]
       ],
       [
@@ -401,7 +406,7 @@
           "Từ 5.000.000 Foxie Point trở lên"
         ],
         [
-          "Hình thức 1 (Gia hạn cùng thẻ mới) hoặc Hình thức 3 (Gia hạn hỗ trợ miễn phí)"
+          "Hình thức 1 (Gia hạn cùng thẻ mới) hoặc Hình thức 2 (Gia hạn hỗ trợ miễn phí)"
         ]
       ]
     ]
@@ -409,7 +414,7 @@
   {
     "kind": "paragraph",
     "marker": "",
-    "text": "Hình thức 1 – Gia hạn cùng thẻ mới (áp dụng cho mọi mức số dư):"
+    "text": "Hình thức 1 – Gia hạn cùng thẻ mới (áp dụng cho mọi mức số dư)"
   },
   {
     "kind": "paragraph",
@@ -458,70 +463,12 @@
   {
     "kind": "paragraph",
     "marker": "•",
-    "text": "Trường hợp khách hàng mua thẻ mới có giá trị thấp hơn mức tối thiểu: thẻ mới vẫn có thời hạn 01 năm như bình thường; số dư cũ được gia hạn theo Hình thức 2 hoặc Hình thức 3 tùy mức số dư."
+    "text": "Trường hợp khách hàng mua thẻ mới có giá trị thấp hơn mức tối thiểu: thẻ mới vẫn có thời hạn 01 năm như bình thường; số dư cũ được gia hạn theo Hình thức 2 nếu đủ điều kiện về mức số dư."
   },
   {
     "kind": "paragraph",
     "marker": "",
-    "text": "Hình thức 2 – Mua gói dịch vụ gia hạn thẻ (số dư gốc dưới 5.000.000 Foxie Point):"
-  },
-  {
-    "kind": "paragraph",
-    "marker": "",
-    "text": "Khách hàng chưa có nhu cầu mua thẻ mới có thể mua gói dịch vụ gia hạn thẻ để kích hoạt lại số dư Foxie Point trong thẻ đã hết hạn. Toàn bộ số tiền mua gói được cộng vào Foxie Point của thẻ, khách hàng không mất thêm khoản phí nào."
-  },
-  {
-    "kind": "table",
-    "rows": [
-      [
-        [
-          "Gói dịch vụ gia hạn thẻ"
-        ],
-        [
-          "Foxie Point được cộng"
-        ],
-        [
-          "Thời gian sử dụng"
-        ]
-      ],
-      [
-        [
-          "499.000 VNĐ"
-        ],
-        [
-          "499.000 Foxie Point"
-        ],
-        [
-          "01 tháng"
-        ]
-      ],
-      [
-        [
-          "999.000 VNĐ"
-        ],
-        [
-          "999.000 Foxie Point"
-        ],
-        [
-          "03 tháng"
-        ]
-      ]
-    ]
-  },
-  {
-    "kind": "paragraph",
-    "marker": "•",
-    "text": "Toàn bộ số dư (số dư cũ và Foxie Point từ gói gia hạn) được sử dụng trong thời gian tương ứng của gói, kể từ ngày hệ thống cập nhật."
-  },
-  {
-    "kind": "paragraph",
-    "marker": "•",
-    "text": "Mỗi khoản số dư chỉ được mua gói dịch vụ gia hạn thẻ 01 (một) lần."
-  },
-  {
-    "kind": "paragraph",
-    "marker": "",
-    "text": "Hình thức 3 – Gia hạn hỗ trợ miễn phí (số dư gốc từ 5.000.000 Foxie Point trở lên):"
+    "text": "Hình thức 2 – Gia hạn hỗ trợ miễn phí (số dư gốc từ 5.000.000 Foxie Point trở lên)"
   },
   {
     "kind": "table",
@@ -581,7 +528,7 @@
   {
     "kind": "paragraph",
     "marker": "",
-    "text": "Thủ tục gia hạn:"
+    "text": "Thủ tục gia hạn"
   },
   {
     "kind": "paragraph",
@@ -591,17 +538,17 @@
   {
     "kind": "paragraph",
     "marker": "•",
-    "text": "Face Wash Fox xuất hóa đơn cho khoản mua thẻ mới hoặc gói dịch vụ gia hạn thẻ theo quy định."
+    "text": "Face Wash Fox xuất hóa đơn cho khoản mua thẻ mới theo quy định."
   },
   {
     "kind": "paragraph",
     "marker": "•",
-    "text": "Hệ thống cập nhật kết quả gia hạn trong vòng 01 ngày làm việc."
+    "text": "Hệ thống cập nhật kết quả gia hạn trong vòng 05 ngày làm việc."
   },
   {
     "kind": "paragraph",
     "marker": "",
-    "text": "Trường hợp đặc biệt:"
+    "text": "Trường hợp đặc biệt"
   },
   {
     "kind": "paragraph",
@@ -616,7 +563,7 @@
   {
     "kind": "paragraph",
     "marker": "",
-    "text": "Chính sách chuyển tiếp cho thẻ mua trước ngày 20/11/2026:"
+    "text": "Chính sách chuyển tiếp cho thẻ mua trước ngày 20/11/2026"
   },
   {
     "kind": "paragraph",

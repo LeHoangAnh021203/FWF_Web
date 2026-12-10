@@ -24,14 +24,94 @@
   "Distinction between Foxie Point and Foxie Star (Stars):",
   "Foxie Point and Foxie Star (Stars) are two entirely independent types of value and are displayed separately in the customer’s account. Customers are requested to note the following differences:",
   [
-    [["Criteria"], ["Foxie Point"], ["Foxie Star (Stars)"]],
-    [["Nature"], ["A service entitlement attached to the Foxie Membership Card, obtained when the customer pays to purchase the card."], ["A reward point recording spending, granted by Face Wash Fox to members; not money."]],
-    [["How it is obtained"], ["Purchase of a Foxie Membership Card: the card purchase amount is converted into Foxie Point (e.g. VND 1,000,000 = 1,000,000 Foxie Point)."], ["Earned automatically upon payment: every VND 10,000 of Actual Payment Value = 01 Star."]],
-    [["Used for"], ["Payment for services within the Face Wash Fox System."], ["Redemption of rewards in the Reward Catalog/Vouchers. Not applicable to payment for treatment packages, Foxie Membership Cards, prepaid cards or gift cards."]],
-    [["Validity"], ["01 year from the payment date of the Foxie Membership Card (the balance is retained for 30 days after expiry and may be renewed in accordance with Section A.III.3)."], ["12 months from the date of crediting, calculated on a rolling basis per invoice; no extension, no reinstatement."]],
-    [["Cash conversion"], ["No."], ["No."]],
-    [["Transfer"], ["Non-transferable to other persons unless otherwise decided by the Face Wash Fox Operations Department."], ["Non-transferable, not for sale, and may not be combined across accounts."]],
-    [["Governing provisions"], ["Section A.III.2 (Conditions of Use of the Foxie Membership Card)."], ["Section A.IV (Foxie Star Loyalty and Rewards Program)."]]
+    [
+      [
+        "Criteria"
+      ],
+      [
+        "Foxie Point"
+      ],
+      [
+        "Foxie Star (Stars)"
+      ]
+    ],
+    [
+      [
+        "Nature"
+      ],
+      [
+        "A service entitlement attached to the Foxie Membership Card, obtained when the customer pays to purchase the card."
+      ],
+      [
+        "A reward point recording spending, granted by Face Wash Fox to members; not money."
+      ]
+    ],
+    [
+      [
+        "How it is obtained"
+      ],
+      [
+        "Purchase of a Foxie Membership Card: the card purchase amount is converted into Foxie Point (e.g. VND 1,000,000 = 1,000,000 Foxie Point)."
+      ],
+      [
+        "Earned automatically upon payment: every VND 10,000 of Actual Payment Value = 01 Star."
+      ]
+    ],
+    [
+      [
+        "Used for"
+      ],
+      [
+        "Payment for services within the Face Wash Fox System."
+      ],
+      [
+        "Redemption of rewards in the Reward Catalog/Vouchers. Not applicable to payment for treatment packages, Foxie Membership Cards, prepaid cards or gift cards."
+      ]
+    ],
+    [
+      [
+        "Validity"
+      ],
+      [
+        "01 year from the payment date of the Foxie Membership Card (the balance is retained for 30 days after expiry and may be renewed in accordance with Section A.III.3)."
+      ],
+      [
+        "12 months from the date of crediting, calculated on a rolling basis per invoice; no extension, no reinstatement."
+      ]
+    ],
+    [
+      [
+        "Cash conversion"
+      ],
+      [
+        "No."
+      ],
+      [
+        "No."
+      ]
+    ],
+    [
+      [
+        "Transfer"
+      ],
+      [
+        "Non-transferable to other persons unless otherwise decided by the Face Wash Fox Operations Department."
+      ],
+      [
+        "Non-transferable, not for sale, and may not be combined across accounts."
+      ]
+    ],
+    [
+      [
+        "Governing provisions"
+      ],
+      [
+        "Section A.III.2 (Conditions of Use of the Foxie Membership Card)."
+      ],
+      [
+        "Section A.IV (Foxie Star Loyalty and Rewards Program)."
+      ]
+    ]
   ],
   "Foxie Point and Stars may not be converted, combined or exchanged with each other; the validity period, deduction order and usage rules of one type do not apply to the other. The portion of services paid with Foxie Point does not earn Stars.",
   "Example: A customer who purchases a Foxie Membership Card worth VND 1,000,000 will receive 1,000,000 Foxie Point and earn 100 Stars once at the time of card purchase. When the customer uses Foxie Point to pay for a service session worth VND 289,000, the system deducts 289,000 Foxie Point and no additional Stars are earned for that session.",
@@ -57,58 +137,127 @@
   "Expiry and invalidation: The Foxie Membership Card and Foxie Point are valid for 01 (one) year from the card payment date. Upon expiry, the Foxie Point balance is retained and may be renewed in accordance with Section A.III.3; if the customer does not renew within the retention period, the balance becomes invalid and is non-refundable. If the account is suspended due to a violation, Foxie Point will be cancelled without compensation.",
   "Restrictions and prohibitions: The Foxie Membership Card may not be used for fraudulent purposes or combined with other offers unless otherwise specified. Face Wash Fox reserves the right to adjust the Foxie Point conversion rate with 07 (seven) days’ prior notice.",
   "User responsibility: Users must check their Foxie Point balance regularly via the application; complaints/disputes regarding Foxie Point must be submitted within 30 days from the date of the transaction.",
-  "Renewal of the Foxie Membership Card:",
+  "Renewal of the Foxie Membership Card",
+  "Applicable from 20/11/2026 at all stores within the Face Wash Fox System",
   "The provisions of this Section apply from 20/11/2026 at all stores within the Face Wash Fox System to Foxie Membership Cards that have expired but still hold a Foxie Point balance. Cards purchased before 20/11/2026 are additionally subject to the transitional policy set out in this Section.",
-  "General principles:",
-  "Card validity: The Foxie Membership Card is valid for 01 (one) year from the payment date. Users must check their Foxie Point balance regularly via the application; complaints/disputes regarding Foxie Point must be submitted within 30 days from the date of the transaction.",
+  "General principles",
+  "Card validity: The Foxie Membership Card is valid for 01 (one) year from the payment date. Face Wash Fox sends expiry reminders to the cardholder via message/Zalo 30 days and 07 days before the expiry date and on the expiry date, including the balance information and the available renewal options.",
   "Balance retention period: For 30 (thirty) days from the expiry date, the Foxie Point balance is retained and temporarily suspended. If the customer renews within this period, the balance is reactivated. If the customer does not renew after 30 days, the balance becomes invalid.",
-  "Number of renewals: Each balance may be renewed 01 (one) time. While a renewal under Option 2 or Option 3 is in effect, the customer may switch to Option 1 once.",
+  "Number of renewals: Each balance may be renewed 01 (one) time. While a renewal under Option 2 is in effect, the customer may switch to Option 1 once.",
   "Reference point for eligibility: Renewal conditions are determined by the original balance on the expiry date, not by the balance at the time the customer requests renewal.",
   "Effective date: The renewal period is calculated from the date the system is updated. While awaiting the update (up to 01 working day), the customer may continue to use services as normal.",
-  "Renewal options by balance:",
+  "Renewal options by balance",
   [
-    [["Original balance on expiry date"], ["Customer options"]],
-    [["Below 5,000,000 Foxie Point"], ["Option 1 (Renewal with a new card) or Option 2 (Purchase of a card renewal service package)"]],
-    [["5,000,000 Foxie Point or above"], ["Option 1 (Renewal with a new card) or Option 3 (Complimentary supported renewal)"]]
+    [
+      [
+        "Original balance on expiry date"
+      ],
+      [
+        "Customer options"
+      ]
+    ],
+    [
+      [
+        "Below 5,000,000 Foxie Point"
+      ],
+      [
+        "Option 1 (Renewal with a new card)"
+      ]
+    ],
+    [
+      [
+        "5,000,000 Foxie Point or above"
+      ],
+      [
+        "Option 1 (Renewal with a new card) or Option 2 (Complimentary supported renewal)"
+      ]
+    ]
   ],
-  "Option 1 – Renewal with a new card (applicable to all balance levels):",
+  "Option 1 – Renewal with a new card (applicable to all balance levels)",
   "If the customer purchases a new Foxie Membership Card meeting the minimum value set out in the table below, the old balance may be used for the same validity period as the new card (01 year from the payment date of the new card). The comparison value is the amount actually paid by the customer for the new card, excluding gifts.",
   [
-    [["Foxie Card previously purchased"], ["Minimum new card required"]],
-    [["FOXIE 2 – VND 5 million or above"], ["FOXIE 2 – VND 5 million"]],
-    [["Other card types (FOXIE TRIAL – VND 1.5 million; FOXIE 1 – VND 3 million)"], ["FOXIE 3 – VND 10 million"]]
+    [
+      [
+        "Foxie Card previously purchased"
+      ],
+      [
+        "Minimum new card required"
+      ]
+    ],
+    [
+      [
+        "FOXIE 2 – VND 5 million or above"
+      ],
+      [
+        "FOXIE 2 – VND 5 million"
+      ]
+    ],
+    [
+      [
+        "Other card types (FOXIE TRIAL – VND 1.5 million; FOXIE 1 – VND 3 million)"
+      ],
+      [
+        "FOXIE 3 – VND 10 million"
+      ]
+    ]
   ],
   "An old balance renewed with a new card expires together with the new card and may not be renewed further.",
   "When the customer uses services, the system deducts the old balance first.",
-  "If the customer purchases a new card with a value below the minimum requirement: the new card retains its standard 01-year validity; the old balance is renewed under Option 2 or Option 3 depending on the balance level.",
-  "Option 2 – Purchase of a card renewal service package (original balance below 5,000,000 Foxie Point):",
-  "Customers who do not yet wish to purchase a new card may purchase a card renewal service package to reactivate the Foxie Point balance on the expired card. The full package purchase amount is credited to the card’s Foxie Point, and the customer incurs no additional fees.",
+  "If the customer purchases a new card with a value below the minimum requirement: the new card retains its standard 01-year validity; the old balance is renewed under Option 2 if the balance level qualifies.",
+  "Option 2 – Complimentary supported renewal (original balance of 5,000,000 Foxie Point or above)",
   [
-    [["Card renewal service package"], ["Foxie Point credited"], ["Usage period"]],
-    [["VND 499,000"], ["499,000 Foxie Point"], ["01 month"]],
-    [["VND 999,000"], ["999,000 Foxie Point"], ["03 months"]]
-  ],
-  "The entire balance (the old balance and the Foxie Point from the renewal package) may be used within the corresponding package period, from the date the system is updated.",
-  "Each balance may be subject to the purchase of a card renewal service package only 01 (one) time.",
-  "Option 3 – Complimentary supported renewal (original balance of 5,000,000 Foxie Point or above):",
-  [
-    [["Original balance on expiry date"], ["Renewal period"]],
-    [["From 5,000,000 to below 10,000,000 Foxie Point"], ["04 months"]],
-    [["From 10,000,000 to below 20,000,000 Foxie Point"], ["05 months"]],
-    [["From 20,000,000 to below 50,000,000 Foxie Point"], ["06 months"]],
-    [["50,000,000 Foxie Point or above"], ["09 months"]]
+    [
+      [
+        "Original balance on expiry date"
+      ],
+      [
+        "Renewal period"
+      ]
+    ],
+    [
+      [
+        "From 5,000,000 to below 10,000,000 Foxie Point"
+      ],
+      [
+        "04 months"
+      ]
+    ],
+    [
+      [
+        "From 10,000,000 to below 20,000,000 Foxie Point"
+      ],
+      [
+        "05 months"
+      ]
+    ],
+    [
+      [
+        "From 20,000,000 to below 50,000,000 Foxie Point"
+      ],
+      [
+        "06 months"
+      ]
+    ],
+    [
+      [
+        "50,000,000 Foxie Point or above"
+      ],
+      [
+        "09 months"
+      ]
+    ]
   ],
   "Supported renewal applies 01 (one) time. Upon expiry of the renewal period, any remaining balance becomes invalid.",
   "30 days before the end of the renewal period, Face Wash Fox will remind the customer and introduce Option 1.",
   "Renewal procedure:",
-  "The customer requests renewal at a store within the Face Wash Fox System and provides information to confirm the request (full name, phone number, card to be renewed, renewal option).",
-  "Face Wash Fox issues an invoice for the purchase of the new card or the card renewal service package in accordance with regulations.",
-  "The system updates the renewal result within 01 working day.",
+  "Renewal procedure",
+  "Face Wash Fox issues an invoice for the purchase of the new card in accordance with regulations.",
+  "The system updates the renewal result within 05 working days.",
   "Special cases:",
-  "Face Wash Fox will consider a renewal that is not counted toward the number of renewals in the following cases, upon the customer’s provision of supporting documents: (i) the store the customer regularly uses has closed or suspended operations; (ii) errors on the part of Face Wash Fox, such as failure to send expiry reminders, incorrect balance recording by the system or incorrect advice from staff; (iii) the customer experienced illness, hospitalization, maternity, an extended business trip or a force majeure event while the card was still valid.",
+  "Special cases",
   "Where Face Wash Fox ceases to provide services and the customer is unable to use services at another store within the Face Wash Fox System, Face Wash Fox will settle the customer’s entitlements in respect of the remaining Foxie Point balance in accordance with the law.",
   "Transitional policy for cards purchased before 20/11/2026:",
-  "Customers may choose to apply either the previous renewal policy or the new policy set out in this Section, whichever is more favorable to the customer.",
+  "Transitional policy for cards purchased before 20/11/2026",
   "Previous renewal policy: one complimentary renewal based on balance: below 1,000,000 Foxie Point: 14 days; from 1,000,000 to below 2,000,000 Foxie Point: 01 month; from 2,000,000 to below 5,000,000 Foxie Point: 02 months; 5,000,000 Foxie Point or above: 03 months.",
   "The transitional policy applies until all cards sold before 20/11/2026 have expired.",
   "Conditions of Use of Vouchers:",
@@ -145,9 +294,30 @@
   "Use and redemption of Stars",
   "Members may redeem Stars for rewards in the Reward Catalog/Vouchers in accordance with the following rules:",
   [
-    [["Item"], ["Rule"]],
-    [["Redemption from the Reward Catalog/Vouchers"], ["In accordance with the number of Stars listed for each reward in the application at the time of redemption."]],
-    [["Star deduction order"], ["Stars with the earliest expiry date are deducted first. This rule applies only to Stars and not to Foxie Point."]]
+    [
+      [
+        "Item"
+      ],
+      [
+        "Rule"
+      ]
+    ],
+    [
+      [
+        "Redemption from the Reward Catalog/Vouchers"
+      ],
+      [
+        "In accordance with the number of Stars listed for each reward in the application at the time of redemption."
+      ]
+    ],
+    [
+      [
+        "Star deduction order"
+      ],
+      [
+        "Stars with the earliest expiry date are deducted first. This rule applies only to Stars and not to Foxie Point."
+      ]
+    ]
   ],
   "General rules:",
   "Stars cannot be converted into cash, and no change is refunded where the value of Stars exceeds the amount payable.",
@@ -164,10 +334,38 @@
   "Refunds, service cancellations and Star adjustments",
   "When an invoice is refunded or cancelled, Stars are recalculated as if the refunded portion of the transaction had never occurred. If the Star balance is insufficient for recovery, the shortfall is converted at the Star earning rate in Section A.IV.2 (01 Star equivalent to VND 10,000) and deducted from the refund amount.",
   [
-    [["Situation"], ["Star treatment"]],
-    [["Refund/cancellation of an invoice that has earned Stars"], ["Recovery of the Stars earned corresponding to the refunded value."]],
-    [["Cancellation of a treatment package before completion"], ["Recovery of Stars in proportion to the refunded value of the package."]],
-    [["Invoice correctly linked to the member account at the time of payment, but Stars recorded incorrectly due to a system or staff error"], ["Face Wash Fox will adjust the Stars upward/downward accordingly and notify the member."]]
+    [
+      [
+        "Situation"
+      ],
+      [
+        "Star treatment"
+      ]
+    ],
+    [
+      [
+        "Refund/cancellation of an invoice that has earned Stars"
+      ],
+      [
+        "Recovery of the Stars earned corresponding to the refunded value."
+      ]
+    ],
+    [
+      [
+        "Cancellation of a treatment package before completion"
+      ],
+      [
+        "Recovery of Stars in proportion to the refunded value of the package."
+      ]
+    ],
+    [
+      [
+        "Invoice correctly linked to the member account at the time of payment, but Stars recorded incorrectly due to a system or staff error"
+      ],
+      [
+        "Face Wash Fox will adjust the Stars upward/downward accordingly and notify the member."
+      ]
+    ]
   ],
   "Face Wash Fox reserves the right to adjust the Star balance to correct errors without the member’s prior consent, provided that the adjustment history is recorded in the account and the member is notified.",
   "Accounts, transfer and handling of violations",
