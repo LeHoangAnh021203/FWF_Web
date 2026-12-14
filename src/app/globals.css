@@ -813,10 +813,7 @@ body:has(.mono-mobile-menu) .floating-actions {
   background: #fff8f2;
 }
 
-body:has(.foreign-menu-page) nav.mono-vertical-menu {
-  display: none;
-}
-
+/* Site chrome already skips foreign-menu pages; keep the page-local rail visible. */
 .foreign-menu-rail .mono-vertical-menu {
   display: flex;
   position: relative;
