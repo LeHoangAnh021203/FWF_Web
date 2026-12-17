@@ -38,6 +38,10 @@ const nextConfig: NextConfig = {
           destination: "/cham-soc-sau-vi-diem",
         },
         {
+          source: "/wp-content/uploads/2024/10/Da-thuong-fwf-metub.jpeg",
+          destination: "/da-thuong",
+        },
+        {
           source: "/wp-content/uploads/2025/07/Cham-soc-da-sau-vi-diem-22-07.pdf",
           destination: "/cham-soc-sau-vi-diem",
         },
@@ -91,6 +95,19 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/wp-content/uploads/2024/10/Da-hon-hop-fwf-metub.jpeg",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "no-store, must-revalidate",
+          },
+          {
+            key: "Content-Type",
+            value: "text/html; charset=utf-8",
+          },
+        ],
+      },
+      {
+        source: "/wp-content/uploads/2024/10/Da-thuong-fwf-metub.jpeg",
         headers: [
           {
             key: "Cache-Control",
