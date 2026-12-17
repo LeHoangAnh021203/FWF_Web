@@ -42,6 +42,10 @@ const nextConfig: NextConfig = {
           destination: "/da-thuong",
         },
         {
+          source: "/wp-content/uploads/2024/10/Da-nhon-fwf-metub.jpeg",
+          destination: "/da-nhon",
+        },
+        {
           source: "/wp-content/uploads/2025/07/Cham-soc-da-sau-vi-diem-22-07.pdf",
           destination: "/cham-soc-sau-vi-diem",
         },
@@ -108,6 +112,19 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/wp-content/uploads/2024/10/Da-thuong-fwf-metub.jpeg",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "no-store, must-revalidate",
+          },
+          {
+            key: "Content-Type",
+            value: "text/html; charset=utf-8",
+          },
+        ],
+      },
+      {
+        source: "/wp-content/uploads/2024/10/Da-nhon-fwf-metub.jpeg",
         headers: [
           {
             key: "Cache-Control",
