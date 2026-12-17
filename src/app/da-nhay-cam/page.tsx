@@ -4,7 +4,7 @@ import { SiteFooter, SiteHeader } from "../site-chrome";
 
 const PAGES = [
   {
-    src: "/da-nhay-cam/page-1.jpg",
+    src: "/da-nhay-cam/page-1.jpg?v=2",
     alt: "Da nhạy cảm: quy trình sáng gồm sữa rửa mặt không chứa hoạt chất treatment, dưỡng ẩm, chống nắng vật lý mỏng nhẹ; quy trình tối gồm tẩy trang da nhạy cảm, sữa rửa mặt dịu nhẹ, serum Panthenol PDRN Hyaluronic acid Adenosine Niacinamide, dưỡng ẩm Hyaluronic acid Panthenol Bisabolol, treatment khác nếu da có mụn hoặc nốt đỏ hồng ban. Gợi ý dịch vụ Làm dịu da, Làm dịu da chuyên sâu và Làm dịu và chăm sóc da mụn. Lưu ý mỗi làn da là một câu chuyện riêng.",
   },
 ] as const;
