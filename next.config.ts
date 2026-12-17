@@ -63,6 +63,16 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        source:
+          "/:path*\\.(jpg|jpeg|png|webp|avif|gif|svg|ico|mp4|webm|woff|woff2|ttf|otf|pdf)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: STATIC_ASSET_CACHE_CONTROL,
+          },
+        ],
+      },
+      {
         source: "/wp-content/uploads/Cham-soc-da-FWF.pdf",
         headers: [
           {
@@ -163,16 +173,6 @@ const nextConfig: NextConfig = {
           {
             key: "Content-Type",
             value: "text/html; charset=utf-8",
-          },
-        ],
-      },
-      {
-        source:
-          "/:path*\\.(jpg|jpeg|png|webp|avif|gif|svg|ico|mp4|webm|woff|woff2|ttf|otf|pdf)",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: STATIC_ASSET_CACHE_CONTROL,
           },
         ],
       },
