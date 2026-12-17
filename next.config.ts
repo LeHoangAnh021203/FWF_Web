@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
-const STATIC_ASSET_CACHE_CONTROL =
-  "public, max-age=604800, stale-while-revalidate=2592000";
+const STATIC_ASSET_CACHE_CONTROL = "public, max-age=0, must-revalidate";
+const HTML_CACHE_CONTROL = "public, max-age=0, must-revalidate";
 
 const nextConfig: NextConfig = {
   async redirects() {
@@ -62,6 +62,19 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      {
+        source: "/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: HTML_CACHE_CONTROL,
+          },
+          {
+            key: "Clear-Site-Data",
+            value: '"cache"',
+          },
+        ],
+      },
       {
         source:
           "/:path*\\.(jpg|jpeg|png|webp|avif|gif|svg|ico|mp4|webm|woff|woff2|ttf|otf|pdf)",
@@ -165,6 +178,19 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/wp-content/uploads/2025/07/Cham-soc-da-sau-vi-diem-22-07.pdf",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "no-store, must-revalidate",
+          },
+          {
+            key: "Content-Type",
+            value: "text/html; charset=utf-8",
+          },
+        ],
+      },
+      {
+        source: "/wp-content/uploads/Menu-Nuoc-Ngoai.pdf",
         headers: [
           {
             key: "Cache-Control",
