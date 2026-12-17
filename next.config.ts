@@ -35,7 +35,7 @@ const nextConfig: NextConfig = {
         },
         {
           source: "/wp-content/uploads/2024/10/Da-hon-hop-fwf-metub.jpeg",
-          destination: "/cham-soc-sau-vi-diem",
+          destination: "/da-hon-hop",
         },
         {
           source: "/wp-content/uploads/2024/10/Da-thuong-fwf-metub.jpeg",
