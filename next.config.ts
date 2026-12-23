@@ -12,6 +12,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/black-friday-thang-12",
+        destination: "/black-friday",
+        permanent: false,
+      },
+      {
         source: "/foxie-card-promotion-program",
         destination: "/chuong-trinh-uu-dai-the-foxie",
         permanent: true,

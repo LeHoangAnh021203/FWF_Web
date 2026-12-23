@@ -18,16 +18,10 @@ export async function GET() {
       `<title>${PAGE_TITLE}</title>`,
     )
     .replace(
-      /<link rel="canonical" href="[^"]*" \/>/,
-      `<link rel="canonical" href="${PAGE_URL}" />`,
-    )
-    .replace(
-      /<meta property="og:url" content="[^"]*" \/>/,
-      `<meta property="og:url" content="${PAGE_URL}" />`,
-    )
-    .replace(
       /<meta property="og:title" content="[^"]*" \/>/,
-      `<meta property="og:title" content="${PAGE_TITLE}" />`,
+      `<meta property="og:title" content="${PAGE_TITLE}" />` +
+        `<meta property="og:url" content="${PAGE_URL}" />` +
+        `<link rel="canonical" href="${PAGE_URL}" />`,
     );
 
   return new Response(pageHtml, {
