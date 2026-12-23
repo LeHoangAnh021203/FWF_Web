@@ -13,6 +13,8 @@ export async function GET() {
   );
 
   const pageHtml = html
+    .replace(/<link rel="canonical" href="[^"]*" \/>/, "")
+    .replace(/<meta property="og:url" content="[^"]*" \/>/, "")
     .replace(
       /<title>[^<]*<\/title>/,
       `<title>${PAGE_TITLE}</title>`,
