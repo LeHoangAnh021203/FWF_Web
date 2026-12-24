@@ -5164,7 +5164,7 @@ body:has(.mono-mobile-menu) .floating-actions {
 
 .footer-cta-title {
   max-width: 440px;
-  color: var(--footer-ink);
+  color: #ffffff;
   font-size: clamp(18px, 1.55vw, 26px);
   font-weight: 600;
   line-height: 1.28;
