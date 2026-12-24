@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
-const STATIC_ASSET_CACHE_CONTROL = "public, max-age=0, must-revalidate";
+const STATIC_ASSET_CACHE_CONTROL =
+  "public, max-age=86400, stale-while-revalidate=604800";
 const HTML_CACHE_CONTROL = "public, max-age=0, must-revalidate";
 
 const nextConfig: NextConfig = {
@@ -77,10 +78,6 @@ const nextConfig: NextConfig = {
           {
             key: "Cache-Control",
             value: HTML_CACHE_CONTROL,
-          },
-          {
-            key: "Clear-Site-Data",
-            value: '"cache"',
           },
         ],
       },
