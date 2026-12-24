@@ -4,6 +4,7 @@
 
 import { useState } from "react";
 
+import type { FoxNewsItem } from "@/components/b2b/home-data";
 import { useLanguage } from "@/i18n/language-context";
 import { usePublishedNews } from "@/lib/use-published-news";
 
@@ -22,9 +23,13 @@ import QuickBookingBanner from "./quick-booking-banner";
 import ScrollEffects from "./scroll-effects";
 import { SiteFooter, SiteHeader } from "./site-chrome";
 
-export default function HomePage() {
+type HomePageProps = {
+  initialNews?: FoxNewsItem[];
+};
+
+export default function HomePage({ initialNews }: HomePageProps) {
   const { language, t } = useLanguage();
-  const { items: foxNews } = usePublishedNews(language);
+  const { items: foxNews } = usePublishedNews(language, initialNews);
   const [offersBookingOpen, setOffersBookingOpen] = useState(false);
 
   const presenceCities = [

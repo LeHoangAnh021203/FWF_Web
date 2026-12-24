@@ -1,5 +1,10 @@
+import { getPublishedNews } from "@/lib/news-store";
+
 import HomePage from "./home-page";
 
-export default function Home() {
-  return <HomePage />;
+export const revalidate = 60;
+
+export default async function Home() {
+  const initialNews = (await getPublishedNews("vi")).slice(0, 10);
+  return <HomePage initialNews={initialNews} />;
 }
