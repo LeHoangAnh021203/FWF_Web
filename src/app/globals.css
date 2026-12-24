@@ -6479,7 +6479,7 @@ body:has(.mono-mobile-menu) .floating-actions {
 }
 
 .floating-actions {
-  --fab-size: 36px;
+  --fab-size: 48px;
   position: fixed;
   right: max(20px, env(safe-area-inset-right, 0px));
   bottom: calc(20px + env(safe-area-inset-bottom, 0px));
@@ -6532,21 +6532,21 @@ body:has(.mono-mobile-menu) .floating-actions {
 
 .floating-actions-btn svg {
   display: block;
-  width: 19px;
-  height: 19px;
+  width: calc(var(--fab-size) * 0.54);
+  height: calc(var(--fab-size) * 0.54);
   stroke-width: 2.35;
 }
 
 .floating-actions-zalo img {
   display: block;
-  width: 19px;
-  height: 19px;
+  width: calc(var(--fab-size) * 0.58);
+  height: calc(var(--fab-size) * 0.58);
   object-fit: contain;
 }
 
 .floating-actions-book {
   color: var(--brand-white);
-  font-size: 6px;
+  font-size: calc(var(--fab-size) * 0.17);
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1.15;
@@ -6556,7 +6556,7 @@ body:has(.mono-mobile-menu) .floating-actions {
 
 .floating-actions-book span {
   display: block;
-  max-width: 46px;
+  max-width: calc(var(--fab-size) * 0.9);
 }
 
 .consultation-booking-dialog {
@@ -6810,14 +6810,10 @@ body:has(.mono-mobile-menu) .floating-actions {
   }
 
   .floating-actions {
-    --fab-size: 36px;
+    --fab-size: 44px;
     right: max(12px, env(safe-area-inset-right, 0px));
     bottom: calc(14px + env(safe-area-inset-bottom, 0px));
     gap: 8px;
-  }
-
-  .floating-actions-book {
-    font-size: 6px;
   }
 }
 
@@ -6938,14 +6934,9 @@ body:has(.mono-mobile-menu) .mono-vertical-menu {
   }
 
   .floating-actions {
-    --fab-size: 36px;
+    --fab-size: 44px;
     bottom: calc(88px + env(safe-area-inset-bottom, 0px));
-    gap: 6px;
-  }
-
-  .floating-actions-book {
-    font-size: 6px;
-    letter-spacing: 0;
+    gap: 8px;
   }
 
   body:has(.mono-vertical-menu) .mono-footer {
