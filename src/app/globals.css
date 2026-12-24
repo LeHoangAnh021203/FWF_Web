@@ -5195,14 +5195,22 @@ body:has(.mono-mobile-menu) .floating-actions {
   gap: 10px;
 }
 
+/* Cùng cỡ chữ và độ đậm với đoạn "Face Wash Fox – chuỗi cửa hàng..." (kế thừa từ .mono-footer p) */
+.footer-bottom .footer-bottom-email {
+  font-size: clamp(14px, 1vw, 16px);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
 .mono-footer .footer-bottom-email a {
   font-size: inherit;
   font-weight: inherit;
 }
 
 .footer-bottom-email svg {
-  width: 18px;
-  height: 18px;
+  flex: none;
+  width: 20px;
+  height: 20px;
   color: #ffffff;
   stroke-width: 2.2;
 }
