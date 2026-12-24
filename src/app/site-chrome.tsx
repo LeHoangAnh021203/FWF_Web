@@ -548,36 +548,40 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
 
   return (
     <footer className="mono-footer">
-      <div className="page-wide-shell">
-        <div className="footer-cta">
-          <strong className="footer-cta-title">{t("footer.tagline")}</strong>
-          <img
-            className="footer-cta-shapes"
-            src="/footer-shapes.png"
-            alt=""
-            aria-hidden="true"
-          />
-          <div className="footer-cta-actions">
-            <button
-              type="button"
-              className="footer-cta-btn footer-cta-btn-primary"
-              onClick={() => openConsultationBooking()}
-            >
-              <CalendarDays aria-hidden="true" />
-              {t("float.bookNow")}
-            </button>
-            <a className="footer-cta-btn footer-cta-btn-outline" href="/cua-hang">
-              <MapPin aria-hidden="true" />
-              {t("home.findStore")}
-            </a>
+      <div className="footer-cta-band">
+        <div className="page-wide-shell">
+          <div className="footer-cta">
+            <strong className="footer-cta-title">{t("footer.tagline")}</strong>
+            <img
+              className="footer-cta-shapes"
+              src="/footer-shapes.png"
+              alt=""
+              aria-hidden="true"
+            />
+            <div className="footer-cta-actions">
+              <button
+                type="button"
+                className="footer-cta-btn footer-cta-btn-primary"
+                onClick={() => openConsultationBooking()}
+              >
+                <CalendarDays aria-hidden="true" />
+                {t("float.bookNow")}
+              </button>
+              <a className="footer-cta-btn footer-cta-btn-outline" href="/cua-hang">
+                <MapPin aria-hidden="true" />
+                {t("home.findStore")}
+              </a>
+            </div>
           </div>
         </div>
+      </div>
 
+      <div className="page-wide-shell footer-body">
         <div className="footer-main">
           <div className="footer-brand">
             <img
               className="footer-logo"
-              src="/logo/fwf-footer.png"
+              src="/logo/fwf-orange.png"
               alt="Face Wash Fox"
             />
             <p>{t("footer.about")}</p>
