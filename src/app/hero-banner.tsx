@@ -10,8 +10,8 @@ import { useLanguage } from "@/i18n/language-context";
 const slides = [
   {
     id: 1,
-    pc: "/banners/home/hero-01-pc.png?v=3",
-    mobile: "/banners/home/hero-01-mobile.png?v=3",
+    pc: "/banners/home/hero-01-pc.webp?v=4",
+    mobile: "/banners/home/hero-01-mobile.webp?v=4",
     href: "https://cuahang.facewashfox.com/",
     tone: "light",
     wrap: "mobile",
@@ -23,8 +23,8 @@ const slides = [
   },
   {
     id: 2,
-    pc: "/banners/home/hero-02-pc.png?v=3",
-    mobile: "/banners/home/hero-02-mobile.png?v=3",
+    pc: "/banners/home/hero-02-pc.webp?v=4",
+    mobile: "/banners/home/hero-02-mobile.webp?v=4",
     href: "/#dat-lich",
     tone: "light",
     mobileTone: "dark",
@@ -38,8 +38,8 @@ const slides = [
   },
   {
     id: 3,
-    pc: "/banners/home/hero-03-pc.png?v=3",
-    mobile: "/banners/home/hero-03-mobile.png?v=3",
+    pc: "/banners/home/hero-03-pc.webp?v=4",
+    mobile: "/banners/home/hero-03-mobile.webp?v=4",
     href: "/dich-vu",
     tone: "dark",
     wrap: "mobile",
@@ -51,8 +51,8 @@ const slides = [
   },
   {
     id: 4,
-    pc: "/banners/home/hero-04-pc.png?v=3",
-    mobile: "/banners/home/hero-04-mobile.png?v=3",
+    pc: "/banners/home/hero-04-pc.webp?v=4",
+    mobile: "/banners/home/hero-04-mobile.webp?v=4",
     href: "/chuong-trinh-uu-dai-the-foxie",
     tone: "dark",
     wrap: "mobile",

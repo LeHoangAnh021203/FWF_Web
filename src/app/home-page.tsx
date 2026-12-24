@@ -146,7 +146,7 @@ export default function HomePage() {
           <div className="feedback-intro">
             <h2>{t("home.feedbackTitle")}</h2>
             <div className="feedback-mascot">
-              <img src="/logo_FWF/Cao.png" alt="" width={720} height={720} />
+              <img src="/logo_FWF/Cao.webp" alt="" width={720} height={720} loading="lazy" decoding="async" />
             </div>
           </div>
           <FeedbackCarousel />

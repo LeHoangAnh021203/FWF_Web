@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { SiteFooter, SiteHeader } from "../site-chrome";
 
-const POSTER_SRC = "/bang-gia-the-foxie/quyen-loi-the-08-2026.jpg";
+const POSTER_SRC = "/bang-gia-the-foxie/quyen-loi-the-08-2026.webp";
 
 export const metadata: Metadata = {
   title: "Chương trình ưu đãi thẻ Foxie | Face Wash Fox",
