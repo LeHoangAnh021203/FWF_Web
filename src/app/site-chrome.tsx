@@ -6,13 +6,19 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
+  ArrowUp,
+  ArrowUpRight,
   Bell,
+  CalendarCheck,
+  CalendarDays,
   Download,
   Gift,
   Globe,
+  Handshake,
   Home,
   Mail,
   MapPin,
+  MessageSquareHeart,
   Menu,
   Phone,
   Share2,
@@ -24,6 +30,8 @@ import {
 import { languageOptions } from "@/i18n/dictionaries";
 import { useLanguage } from "@/i18n/language-context";
 import { isForeignMenuPath } from "@/lib/foreign-menus";
+
+import { openConsultationBooking } from "./open-consultation-booking";
 
 const navItemConfigs = [
   { key: "nav.home", href: "/", Icon: Home },
@@ -82,9 +90,9 @@ const verticalSocialItems = [
 ] as const;
 
 const FOOTER_EMAILS = [
-  { labelKey: "footer.emailBooking", email: "foxie@facewashfox.com" },
-  { labelKey: "footer.emailFeedback", email: "cskh@facewashfox.com" },
-  { labelKey: "footer.emailPartnership", email: "info@facewashfox.com" },
+  { labelKey: "footer.emailBooking", email: "foxie@facewashfox.com", Icon: CalendarCheck },
+  { labelKey: "footer.emailFeedback", email: "cskh@facewashfox.com", Icon: MessageSquareHeart },
+  { labelKey: "footer.emailPartnership", email: "info@facewashfox.com", Icon: Handshake },
 ] as const;
 
 const socials = [
@@ -541,24 +549,38 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
   return (
     <footer className="mono-footer">
       <div className="page-wide-shell">
+        <div className="footer-cta">
+          <strong className="footer-cta-title">{t("footer.tagline")}</strong>
+          <img
+            className="footer-cta-shapes"
+            src="/footer-shapes.png"
+            alt=""
+            aria-hidden="true"
+          />
+          <div className="footer-cta-actions">
+            <button
+              type="button"
+              className="footer-cta-btn footer-cta-btn-primary"
+              onClick={() => openConsultationBooking()}
+            >
+              <CalendarDays aria-hidden="true" />
+              {t("float.bookNow")}
+            </button>
+            <a className="footer-cta-btn footer-cta-btn-outline" href="/cua-hang">
+              <MapPin aria-hidden="true" />
+              {t("home.findStore")}
+            </a>
+          </div>
+        </div>
+
         <div className="footer-main">
           <div className="footer-brand">
-            <strong>{t("footer.tagline")}</strong>
+            <img
+              className="footer-logo"
+              src="/logo/fwf-footer.png"
+              alt="Face Wash Fox"
+            />
             <p>{t("footer.about")}</p>
-            <a
-              className="footer-bct-badge"
-              href="https://online.gov.vn/nen-tang/1ac4ac87-056b-41b4-a9bb-703eb10b9eaa"
-              target="_blank"
-              rel="noreferrer"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/bct/da-thong-bao.png"
-                alt={t("footer.ecommerceBadgeAlt")}
-                width={150}
-                height={56}
-              />
-            </a>
           </div>
 
           <div className="footer-link-columns">
@@ -591,30 +613,51 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
             </div>
           </address>
         </div>
-        <div className="footer-fox-row justify-center">
-          <img
-            className="footer-fox"
-            src="/logo/fwf-footer.png"
-            alt="Face Wash Fox"
-          />
-          <img
-            className="footer-fox-shapes !w-auto !max-w-[min(100%,720px)] !flex-none"
-            src="/footer-shapes.png"
-            alt=""
-          />
-        </div>
-        <div className="footer-bottom">
-          <div className="footer-bottom-emails">
-            {FOOTER_EMAILS.map(({ labelKey, email }) => (
-              <p key={email} className="footer-bottom-email">
-                <Mail aria-hidden="true" />
-                <span>
-                  {t(labelKey)} <a href={`mailto:${email}`}>{email}</a>
+
+        <div className="footer-emails">
+          {FOOTER_EMAILS.map(({ labelKey, email, Icon }) => (
+            <a key={email} className="footer-email-card" href={`mailto:${email}`}>
+              <span className="footer-email-icon">
+                <Icon aria-hidden="true" />
+              </span>
+              <span className="footer-email-text">
+                <span className="footer-email-label">
+                  {t(labelKey).replace(/[:：]\s*$/, "")}
                 </span>
-              </p>
-            ))}
+                <span className="footer-email-address">{email}</span>
+              </span>
+              <ArrowUpRight className="footer-email-arrow" aria-hidden="true" />
+            </a>
+          ))}
+        </div>
+
+        <div className="footer-bottom">
+          <div className="footer-bottom-left">
+            <p className="footer-copyright">© 2026 Face Wash Fox</p>
+            <a
+              className="footer-bct-badge"
+              href="https://online.gov.vn/nen-tang/1ac4ac87-056b-41b4-a9bb-703eb10b9eaa"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <img
+                src="/bct/da-thong-bao.png"
+                alt={t("footer.ecommerceBadgeAlt")}
+                width={150}
+                height={56}
+              />
+            </a>
           </div>
-          <p className="footer-copyright">© 2026 Face Wash Fox</p>
+          <button
+            type="button"
+            className="footer-back-top"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          >
+            <span>{t("float.backTop")}</span>
+            <span className="footer-back-top-icon">
+              <ArrowUp aria-hidden="true" />
+            </span>
+          </button>
         </div>
       </div>
     </footer>
