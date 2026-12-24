@@ -5183,6 +5183,12 @@ body:has(.mono-mobile-menu) .floating-actions {
   line-height: 1.45;
 }
 
+.footer-bottom-emails {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .footer-bottom-email {
   display: inline-flex;
   align-items: center;

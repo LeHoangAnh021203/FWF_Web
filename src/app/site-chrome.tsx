@@ -81,6 +81,12 @@ const verticalSocialItems = [
   },
 ] as const;
 
+const FOOTER_EMAILS = [
+  { labelKey: "footer.emailBooking", email: "foxie@facewashfox.com" },
+  { labelKey: "footer.emailFeedback", email: "cskh@facewashfox.com" },
+  { labelKey: "footer.emailPartnership", email: "info@facewashfox.com" },
+] as const;
+
 const socials = [
   {
     label: "Facebook",
@@ -598,13 +604,16 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
           />
         </div>
         <div className="footer-bottom">
-          <p className="footer-bottom-email">
-            <Mail aria-hidden="true" />
-            <span>
-              {t("footer.feedbackEmail")}{" "}
-              <a href="mailto:cskh@facewashfox.com">cskh@facewashfox.com</a>
-            </span>
-          </p>
+          <div className="footer-bottom-emails">
+            {FOOTER_EMAILS.map(({ labelKey, email }) => (
+              <p key={email} className="footer-bottom-email">
+                <Mail aria-hidden="true" />
+                <span>
+                  {t(labelKey)} <a href={`mailto:${email}`}>{email}</a>
+                </span>
+              </p>
+            ))}
+          </div>
           <p className="footer-copyright">© 2026 Face Wash Fox</p>
         </div>
       </div>
