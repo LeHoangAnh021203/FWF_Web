@@ -5189,6 +5189,11 @@ body:has(.mono-mobile-menu) .floating-actions {
   gap: 10px;
 }
 
+.mono-footer .footer-bottom-email a {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
 .footer-bottom-email svg {
   width: 18px;
   height: 18px;

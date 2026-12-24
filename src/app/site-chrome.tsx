@@ -600,7 +600,10 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
         <div className="footer-bottom">
           <p className="footer-bottom-email">
             <Mail aria-hidden="true" />
-            <a href="mailto:info@facewashfox.com">info@facewashfox.com</a>
+            <span>
+              {t("footer.feedbackEmail")}{" "}
+              <a href="mailto:cskh@facewashfox.com">cskh@facewashfox.com</a>
+            </span>
           </p>
           <p className="footer-copyright">© 2026 Face Wash Fox</p>
         </div>
