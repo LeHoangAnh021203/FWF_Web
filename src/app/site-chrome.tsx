@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
-  ArrowUp,
   ArrowUpRight,
   Bell,
   CalendarCheck,
@@ -567,7 +566,7 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
                 <CalendarDays aria-hidden="true" />
                 {t("float.bookNow")}
               </button>
-              <a className="footer-cta-btn footer-cta-btn-outline" href="/cua-hang">
+              <a className="footer-cta-btn footer-cta-btn-primary" href="/cua-hang">
                 <MapPin aria-hidden="true" />
                 {t("home.findStore")}
               </a>
@@ -652,16 +651,6 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
               />
             </a>
           </div>
-          <button
-            type="button"
-            className="footer-back-top"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          >
-            <span>{t("float.backTop")}</span>
-            <span className="footer-back-top-icon">
-              <ArrowUp aria-hidden="true" />
-            </span>
-          </button>
         </div>
       </div>
     </footer>

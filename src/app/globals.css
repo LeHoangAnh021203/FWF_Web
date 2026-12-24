@@ -5231,16 +5231,6 @@ body:has(.mono-mobile-menu) .floating-actions {
   color: #a8420f;
 }
 
-.mono-footer .footer-cta-btn-outline {
-  background: transparent;
-  color: var(--footer-ink);
-}
-
-.mono-footer .footer-cta-btn-outline:hover {
-  background: rgba(43, 33, 24, 0.08);
-  color: var(--footer-ink);
-}
-
 /* fwf-orange.png có viền trắng rộng; kéo margin âm để logo nằm sát nội dung */
 .footer-logo {
   --logo-size: clamp(130px, 13.5vw, 200px);
@@ -5365,41 +5355,6 @@ body:has(.mono-mobile-menu) .floating-actions {
 
 .footer-bottom .footer-bct-badge img {
   width: 120px;
-}
-
-.footer-back-top {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  border: 0;
-  background: transparent;
-  padding: 0;
-  color: var(--footer-ink);
-  font-family: inherit;
-  font-size: clamp(12px, 0.9vw, 14px);
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.footer-back-top-icon {
-  display: grid;
-  width: 40px;
-  height: 40px;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--footer-peach);
-  color: var(--footer-accent);
-  transition: transform 160ms ease;
-}
-
-.footer-back-top:hover .footer-back-top-icon {
-  transform: translateY(-2px);
-}
-
-.footer-back-top-icon svg {
-  width: 18px;
-  height: 18px;
-  stroke-width: 2.4;
 }
 
 .terms-page {
@@ -8091,21 +8046,8 @@ body:has(.mono-mobile-menu) .mono-vertical-menu {
   }
 
   .footer-bottom-left {
-    display: contents;
-  }
-
-  .footer-bottom .footer-bct-badge {
-    order: 1;
-  }
-
-  .footer-back-top {
-    order: 2;
-    margin-left: auto;
-  }
-
-  .footer-bottom .footer-copyright {
-    order: 3;
-    width: 100%;
+    flex-direction: column-reverse;
+    align-items: flex-start;
   }
 
   .terms-hero {
