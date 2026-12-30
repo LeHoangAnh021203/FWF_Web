@@ -97,7 +97,7 @@ export function ForeignMenuViewer() {
 
   const pdfSrc = useMemo(
     () =>
-      `/menu-nuoc-ngoai/${foreignMenus[lang].file}?v=20261230b#toolbar=0&navpanes=0&scrollbar=0&view=FitH`,
+      `/menu-nuoc-ngoai/${foreignMenus[lang].file}?v=20261230c#toolbar=0&navpanes=0&scrollbar=0&view=FitH`,
     [lang],
   );
 
